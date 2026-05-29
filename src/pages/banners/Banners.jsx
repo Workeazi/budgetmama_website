@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CrudPage from '../../components/CrudPage';
 import ImageUpload from '../../components/ImageUpload';
 import { useCrud } from '../../hooks/useCrud';
+import { supabase } from '../../lib/supabase';
 
 function BannerForm({ initial, onSubmit, loading, onCancel }) {
   const { data: stores } = useCrud('service_details', { select: 'id, title' });
@@ -43,15 +44,26 @@ function BannerForm({ initial, onSubmit, loading, onCancel }) {
   );
 }
 
-
-const columns = [
-  { key: 'id', label: 'ID' },
-  { key: 'img', label: 'Image', render: v => v ? <img src={v.startsWith('http') || v.startsWith('/') ? v : `/${v}`} className="table-img" alt="banner" /> : '—' },
-  { key: 'store_id', label: 'Store ID', render: v => v || '—' },
-  { key: 'status', label: 'Status', render: v => <span className={`badge ${v == 1 ? 'badge-active' : 'badge-inactive'}`}>{v == 1 ? 'Active' : 'Inactive'}</span> },
-];
-
 export default function Banners() {
+  const [storeMap, setStoreMap] = useState({});
+
+  useEffect(() => {
+    supabase.from('service_details').select('id, title').then(({ data }) => {
+      if (data) {
+        const m = {};
+        data.forEach(d => m[d.id] = d.title);
+        setStoreMap(m);
+      }
+    });
+  }, []);
+
+  const columns = [
+    { key: 'id', label: 'ID' },
+    { key: 'img', label: 'Image', render: v => v ? <img src={v.startsWith('http') || v.startsWith('/') ? v : `/${v}`} className="table-img" alt="banner" /> : '—' },
+    { key: 'store_id', label: 'Store Name', render: v => storeMap[v] || v || '—' },
+    { key: 'status', label: 'Status', render: v => <span className={`badge ${v == 1 ? 'badge-active' : 'badge-inactive'}`}>{v == 1 ? 'Active' : 'Inactive'}</span> },
+  ];
+
   return (
     <CrudPage
       title="Banners"

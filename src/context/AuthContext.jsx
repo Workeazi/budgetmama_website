@@ -8,9 +8,9 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const stored = localStorage.getItem('fl_user');
+    const stored = sessionStorage.getItem('fl_user');
     if (stored) {
-      try { setUser(JSON.parse(stored)); } catch { localStorage.removeItem('fl_user'); }
+      try { setUser(JSON.parse(stored)); } catch { sessionStorage.removeItem('fl_user'); }
     }
     setLoading(false);
   }, []);
@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
       if (error || !data?.length) throw new Error('Invalid credentials');
       const u = { id: data[0].id, name: data[0].name || 'Admin', email: username, stype: 'mowner', store: null };
       setUser(u);
-      localStorage.setItem('fl_user', JSON.stringify(u));
+      sessionStorage.setItem('fl_user', JSON.stringify(u));
       return u;
     } else {
       // Store owner check from service_details
@@ -40,14 +40,14 @@ export function AuthProvider({ children }) {
       if (error || !data?.length) throw new Error('Invalid credentials');
       const u = { id: data[0].id, name: data[0].title, email: username, stype: 'sowner', store: data[0] };
       setUser(u);
-      localStorage.setItem('fl_user', JSON.stringify(u));
+      sessionStorage.setItem('fl_user', JSON.stringify(u));
       return u;
     }
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('fl_user');
+    sessionStorage.removeItem('fl_user');
   };
 
   return (

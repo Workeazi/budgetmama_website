@@ -40,7 +40,7 @@ function AttrForm({ initial, onSubmit, loading, onCancel, storeId }) {
 const columns = [
   { key: 'id', label: 'ID' },
   { key: 'attr_name', label: 'Attribute' },
-  { key: 'attr_price', label: 'Price', render: v => v != null ? `$${parseFloat(v).toFixed(2)}` : '—' },
+  { key: 'attr_price', label: 'Price', render: v => v != null ? `₹${parseFloat(v).toFixed(2)}` : '—' },
   { key: 'product_id', label: 'Product ID' },
 ];
 

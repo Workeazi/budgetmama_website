@@ -4,14 +4,18 @@ import CrudPage from '../../components/CrudPage';
 import { useAuth } from '../../context/AuthContext';
 
 function TimeslotForm({ initial, onSubmit, loading, onCancel, storeId }) {
-  const [form, setForm] = useState({ timeslot: '', status: '1', store_id: storeId, ...initial });
+  const [form, setForm] = useState({ mintime: '', maxtime: '', status: '1', store_id: storeId, ...initial });
   const s = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
   return (
     <form onSubmit={e => { e.preventDefault(); onSubmit({ ...form, store_id: storeId }); }}>
       <div className="form-grid">
         <div className="form-group">
-          <label className="form-label">Timeslot</label>
-          <input className="form-control" value={form.timeslot} onChange={s('timeslot')} placeholder="e.g. 09:00 AM - 11:00 AM" required />
+          <label className="form-label">Min Time</label>
+          <input className="form-control" type="time" value={form.mintime} onChange={s('mintime')} required />
+        </div>
+        <div className="form-group">
+          <label className="form-label">Max Time</label>
+          <input className="form-control" type="time" value={form.maxtime} onChange={s('maxtime')} required />
         </div>
         <div className="form-group">
           <label className="form-label">Status</label>
@@ -33,7 +37,7 @@ function TimeslotForm({ initial, onSubmit, loading, onCancel, storeId }) {
 
 const columns = [
   { key: 'id', label: 'ID' },
-  { key: 'timeslot', label: 'Timeslot' },
+  { key: 'timeslot', label: 'Timeslot', render: (_, row) => `${row.mintime || ''} - ${row.maxtime || ''}` },
   { key: 'status', label: 'Status', render: v => <span className={`badge ${v == 1 ? 'badge-active' : 'badge-inactive'}`}>{v == 1 ? 'Active' : 'Inactive'}</span> },
 ];
 
@@ -47,7 +51,7 @@ export default function Timeslots() {
       subtitle="Manage pickup/delivery timeslots"
       table="tbl_time"
       columns={columns}
-      searchKeys={['timeslot']}
+      searchKeys={[]}
       FormComponent={FormWithStore}
       crudOptions={{ filter: { store_id: storeId } }}
     />

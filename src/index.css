@@ -36,6 +36,30 @@
   --transition:   all 0.2s cubic-bezier(0.4,0,0.2,1);
 }
 
+body.theme-light {
+  --bg-base:      #f8fafc;
+  --bg-surface:   #ffffff;
+  --bg-card:      #ffffff;
+  --bg-input:     #f1f5f9;
+  --bg-hover:     #f1f5f9;
+  --border:       #e2e8f0;
+  --border-focus: rgba(99,102,241,0.4);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted:   #64748b;
+
+  --shadow-card:  0 4px 12px rgba(0,0,0,0.05);
+  --shadow-glow:  0 0 20px rgba(99,102,241,0.1);
+}
+
+body.theme-light th {
+  background: #f8fafc;
+}
+body.theme-light td {
+  border-bottom-color: #e2e8f0;
+}
+
 /* ─── Reset ─── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; }
@@ -76,6 +100,9 @@ img { max-width: 100%; display: block; }
 @media (max-width: 768px) {
   .main-content { margin-left: 0; }
   .page-body { padding: 16px; }
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .topbar { left: 0; }
 }
 
 /* ─── Sidebar ─── */
@@ -277,7 +304,7 @@ img { max-width: 100%; display: block; }
 /* ─── Stat Cards ─── */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 16px;
   margin-bottom: 28px;
 }
@@ -387,7 +414,7 @@ img { max-width: 100%; display: block; }
 /* ─── Forms ─── */
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 20px;
 }
 .form-group { display: flex; flex-direction: column; gap: 6px; }
@@ -711,6 +738,11 @@ tr:hover td { background: var(--bg-hover); color: var(--text-primary); }
   box-shadow: 0 1px 4px rgba(0,0,0,0.3);
 }
 .toggle-switch.on .toggle-knob { left: 22px; }
+
+.mobile-menu-btn { display: none !important; }
+@media (max-width: 768px) {
+  .mobile-menu-btn { display: inline-flex !important; }
+}
 
 /* ─── Dashboard Charts placeholder ─── */
 .chart-placeholder {

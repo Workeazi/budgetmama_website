@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CrudPage from '../../components/CrudPage';
 import ImageUpload from '../../components/ImageUpload';
 import { useCrud } from '../../hooks/useCrud';
+import { supabase } from '../../lib/supabase';
 
 function PayoutForm({ initial, onSubmit, loading, onCancel, stores = [] }) {
   const [form, setForm] = useState({ proof: '', status: 'pending', ...initial });
@@ -58,6 +59,20 @@ function PayoutForm({ initial, onSubmit, loading, onCancel, stores = [] }) {
 
 export default function Payouts() {
   const { data: stores } = useCrud('service_details', { select: 'id, title' });
+  const [revenues, setRevenues] = useState({});
+
+  useEffect(() => {
+    supabase.from('orders').select('store_id, total_amount').eq('status', 'completed').then(({ data }) => {
+      if (data) {
+        const revs = {};
+        data.forEach(o => {
+          if (!revs[o.store_id]) revs[o.store_id] = 0;
+          revs[o.store_id] += parseFloat(o.total_amount || 0);
+        });
+        setRevenues(revs);
+      }
+    });
+  }, []);
 
   const columns = [
     { key: 'id', label: 'ID' },
@@ -65,7 +80,8 @@ export default function Payouts() {
       const st = stores.find(s => s.id == v);
       return st ? st.title : v;
     }},
-    { key: 'amt', label: 'Amount', render: v => v != null ? `$${parseFloat(v).toFixed(2)}` : '—' },
+    { key: 'revenue', label: 'Store Revenue', render: (_, row) => `₹${(revenues[row.owner_id] || 0).toFixed(2)}` },
+    { key: 'amt', label: 'Payout Amount', render: v => v != null ? `₹${parseFloat(v).toFixed(2)}` : '—' },
     { key: 'r_type', label: 'Transfer Type' },
     { key: 'details', label: 'Transfer Details', render: (_, row) => {
       if (row.r_type === 'UPI') return <div><strong>UPI:</strong> {row.upi_id}</div>;

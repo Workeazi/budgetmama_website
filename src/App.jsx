@@ -24,6 +24,8 @@ import Riders from './pages/riders/Riders';
 import Timeslots from './pages/timeslots/Timeslots';
 import { Orders } from './pages/orders/Orders';
 import Settings from './pages/settings/Settings';
+import Profile from './pages/settings/Profile';
+import Trash from './pages/Trash';
 
 function ProtectedLayout({ children }) {
   const { user, loading } = useAuth();
@@ -85,6 +87,7 @@ export default function App() {
         <Route path="/pages" element={<ProtectedLayout><AdminOnly><Pages /></AdminOnly></ProtectedLayout>} />
         <Route path="/pages/add" element={<ProtectedLayout><AdminOnly><Pages /></AdminOnly></ProtectedLayout>} />
         <Route path="/users" element={<ProtectedLayout><AdminOnly><Users /></AdminOnly></ProtectedLayout>} />
+        <Route path="/trash" element={<ProtectedLayout><AdminOnly><Trash /></AdminOnly></ProtectedLayout>} />
 
         {/* Store routes */}
         <Route path="/mcats" element={<ProtectedLayout><StoreOnly><MCats /></StoreOnly></ProtectedLayout>} />
@@ -93,8 +96,8 @@ export default function App() {
         <Route path="/products/add" element={<ProtectedLayout><StoreOnly><Products /></StoreOnly></ProtectedLayout>} />
         <Route path="/product-attrs" element={<ProtectedLayout><StoreOnly><ProductAttrs /></StoreOnly></ProtectedLayout>} />
         <Route path="/product-attrs/add" element={<ProtectedLayout><StoreOnly><ProductAttrs /></StoreOnly></ProtectedLayout>} />
-        <Route path="/coupons" element={<ProtectedLayout><StoreOnly><Coupons /></StoreOnly></ProtectedLayout>} />
-        <Route path="/coupons/add" element={<ProtectedLayout><StoreOnly><Coupons /></StoreOnly></ProtectedLayout>} />
+        <Route path="/coupons" element={<ProtectedLayout><Coupons /></ProtectedLayout>} />
+        <Route path="/coupons/add" element={<ProtectedLayout><Coupons /></ProtectedLayout>} />
         <Route path="/faqs" element={<ProtectedLayout><StoreOnly><Faqs /></StoreOnly></ProtectedLayout>} />
         <Route path="/faqs/add" element={<ProtectedLayout><StoreOnly><Faqs /></StoreOnly></ProtectedLayout>} />
         <Route path="/gallery" element={<ProtectedLayout><StoreOnly><Gallery /></StoreOnly></ProtectedLayout>} />
@@ -103,11 +106,10 @@ export default function App() {
         <Route path="/riders/add" element={<ProtectedLayout><StoreOnly><Riders /></StoreOnly></ProtectedLayout>} />
         <Route path="/timeslots" element={<ProtectedLayout><StoreOnly><Timeslots /></StoreOnly></ProtectedLayout>} />
         <Route path="/timeslots/add" element={<ProtectedLayout><StoreOnly><Timeslots /></StoreOnly></ProtectedLayout>} />
+        <Route path="/profile" element={<ProtectedLayout><StoreOnly><Profile /></StoreOnly></ProtectedLayout>} />
 
         {/* Orders (both roles) */}
-        <Route path="/orders/pending" element={<ProtectedLayout><Orders status="pending" /></ProtectedLayout>} />
-        <Route path="/orders/cancelled" element={<ProtectedLayout><Orders status="cancelled" /></ProtectedLayout>} />
-        <Route path="/orders/completed" element={<ProtectedLayout><Orders status="completed" /></ProtectedLayout>} />
+        <Route path="/orders/all" element={<ProtectedLayout><Orders status="all" /></ProtectedLayout>} />
 
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />

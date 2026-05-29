@@ -5,7 +5,6 @@ import ImageUpload from '../../components/ImageUpload';
 import { useCrud } from '../../hooks/useCrud';
 
 function StoreForm({ initial, onSubmit, loading, onCancel }) {
-  const { data: zones } = useCrud('zones', {});
   const [form, setForm] = useState({
     title: '', email: '', password: '', mobile: '', full_address: '',
     rimg: '', cover_img: '', commission: '', zone_id: '', status: '1', rate: '0', lcode: '', slogan: '', slogan_title: '', opentime: '09:00:00', closetime: '22:00:00', sdesc: '', cdesc: '', cancle_policy: '', catid: '1', pincode: '', landmark: '', lats: '0', longs: '0', charge_type: '1', dcharge: '0', ukm: '0', uprice: '0', aprice: '0', store_charge: '0', morder: '0', bank_name: '', ifsc: '', receipt_name: '', acc_number: '', paypal_id: '', upi_id: '', ...initial
@@ -72,13 +71,7 @@ function StoreForm({ initial, onSubmit, loading, onCancel }) {
           <label className="form-label">Commission (%)</label>
           <input className="form-control" type="number" step="0.01" value={form.commission} onChange={s('commission')} placeholder="10" />
         </div>
-        <div className="form-group">
-          <label className="form-label">Delivery Zone</label>
-          <select className="form-control" value={form.zone_id} onChange={s('zone_id')}>
-            <option value="">Select Zone</option>
-            {zones.map(z => <option key={z.id} value={z.id}>{z.zone_name}</option>)}
-          </select>
-        </div>
+
         <div className="form-group">
           <label className="form-label">Status</label>
           <select className="form-control" value={form.status} onChange={s('status')}>

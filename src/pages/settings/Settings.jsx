@@ -66,7 +66,7 @@ export default function Settings() {
                 </div>
                 <div className="form-group">
                   <label className="form-label">Currency Symbol</label>
-                  <input className="form-control" value={form.currency || ''} onChange={s('currency')} placeholder="$" />
+                  <input className="form-control" value={form.currency || ''} onChange={s('currency')} placeholder="₹" />
                 </div>
                 <div className="form-group">
                   <label className="form-label">Timezone</label>

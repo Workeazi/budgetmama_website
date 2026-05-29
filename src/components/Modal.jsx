@@ -22,7 +22,7 @@ export default function Modal({ title, onClose, children, size = '', footer }) {
   );
 }
 
-export function ConfirmModal({ message = 'Are you sure?', onConfirm, onCancel, loading }) {
+export function ConfirmModal({ message = 'Are you sure?', confirmText = 'Delete', confirmClass = 'btn-danger', onConfirm, onCancel, loading }) {
   return (
     <div className="modal-overlay">
       <div className="confirm-dialog">
@@ -30,8 +30,8 @@ export function ConfirmModal({ message = 'Are you sure?', onConfirm, onCancel, l
         <p>{message}</p>
         <div className="confirm-actions">
           <button className="btn btn-outline" onClick={onCancel} disabled={loading}>Cancel</button>
-          <button className="btn btn-danger" onClick={onConfirm} disabled={loading}>
-            {loading ? <span className="spinner" /> : 'Delete'}
+          <button className={`btn ${confirmClass}`} onClick={onConfirm} disabled={loading}>
+            {loading ? <span className="spinner" /> : confirmText}
           </button>
         </div>
       </div>

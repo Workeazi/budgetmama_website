@@ -3,7 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Image, FolderPlus, MapPin, ShoppingBag, CreditCard,
   FileText, Users, Package, Tag, Percent, HelpCircle, Camera, Truck,
-  Clock, ShoppingCart, Settings, LogOut, ChevronRight, Shirt
+  Clock, ShoppingCart, Settings, LogOut, ChevronRight, Shirt, Trash2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -20,12 +20,12 @@ const adminMenu = [
     { label: 'List Category', to: '/categories' },
   ]},
   { section: 'Store Management' },
-
   { label: 'Store', icon: ShoppingBag, children: [
     { label: 'Add Store', to: '/stores/add' },
     { label: 'List Stores', to: '/stores' },
     { label: 'List Payout', to: '/payouts' },
   ]},
+  { label: 'Coupons', icon: Percent, to: '/coupons' },
   { label: 'Payment Gateway', icon: CreditCard, to: '/payments' },
   { section: 'Page Management' },
   { label: 'Pages', icon: FileText, children: [
@@ -34,8 +34,11 @@ const adminMenu = [
   ]},
   { section: 'User Management' },
   { label: 'User List', icon: Users, to: '/users' },
-  { section: 'System' },
+  { section: 'Orders' },
+  { label: 'All Orders', icon: ShoppingCart, to: '/orders/all' },
+  { section: 'SYSTEM CONFIG' },
   { label: 'Settings', icon: Settings, to: '/settings' },
+  { label: 'Recycle Bin', icon: Trash2, to: '/trash' },
 ];
 
 const storeMenu = [
@@ -48,10 +51,6 @@ const storeMenu = [
   { label: 'Product', icon: Package, children: [
     { label: 'Add Product', to: '/products/add' },
     { label: 'List Product', to: '/products' },
-  ]},
-  { label: 'Product Attributes', icon: Tag, children: [
-    { label: 'Add Attribute', to: '/product-attrs/add' },
-    { label: 'List Attributes', to: '/product-attrs' },
   ]},
   { section: 'Coupon & FAQ' },
   { label: 'Coupon', icon: Percent, children: [
@@ -76,11 +75,9 @@ const storeMenu = [
     { label: 'List Timeslot', to: '/timeslots' },
   ]},
   { section: 'Orders' },
-  { label: 'Order', icon: ShoppingCart, children: [
-    { label: 'Pending Orders', to: '/orders/pending' },
-    { label: 'Cancelled Orders', to: '/orders/cancelled' },
-    { label: 'Completed Orders', to: '/orders/completed' },
-  ]},
+  { label: 'All Orders', icon: ShoppingCart, to: '/orders/all' },
+  { section: 'System' },
+  { label: 'Profile', icon: Settings, to: '/profile' },
 ];
 
 function MenuItem({ item }) {

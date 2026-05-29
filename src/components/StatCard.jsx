@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function useCountUp(target, duration = 1000) {
   const ref = useRef(null);
@@ -35,11 +36,16 @@ const gradients = [
   ['#ec4899','#db2777'],
 ];
 
-export default function StatCard({ label, value, icon: Icon, index = 0 }) {
+export default function StatCard({ label, value, icon: Icon, index = 0, to }) {
   const countRef = useCountUp(value ?? 0);
   const [c1, c2] = gradients[index % gradients.length];
+  const navigate = useNavigate();
   return (
-    <div className="stat-card slide-up">
+    <div 
+      className={`stat-card slide-up ${to ? 'clickable' : ''}`}
+      onClick={to ? () => navigate(to) : undefined}
+      style={{ cursor: to ? 'pointer' : 'default', transition: 'transform 0.2s, box-shadow 0.2s' }}
+    >
       <div className="stat-icon" style={{ background: `linear-gradient(135deg, ${c1}22, ${c2}33)` }}>
         {Icon && <Icon size={22} style={{ color: c1 }} />}
       </div>
